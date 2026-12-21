@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · OCOP-SPACE</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+<div id="app">
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Modul 01 · Dashboard Utama</span>
+      <h1 class="page-title">Kondisi UMKM &amp; Hasil Analisis OCOP-SPACE</h1>
+      <p class="page-sub">Kota Banjar · Pembaruan terakhir <span id="lastUpdate"></span></p>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="fKec">Kecamatan</label><select class="select" id="fKec"></select></div>
+      <div class="field"><label for="fDesa">Desa/Kelurahan</label><select class="select" id="fDesa"></select></div>
+      <div class="field"><label for="fProd">Jenis produk</label><select class="select" id="fProd"></select></div>
+      <div class="field"><label for="fKelas">Kelas UMKM</label><select class="select" id="fKelas"></select></div>
+      <button class="btn" id="btnReset" type="button">Reset</button>
+      <button class="btn btn-primary" type="button" data-soon="Ekspor laporan">Ekspor</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+    <div><b>Prototipe tampilan.</b> Seluruh angka, nama usaha, koordinat, dan batas wilayah adalah <b>data contoh (dummy)</b>, bukan data aktual Kota Banjar. Bobot prioritas juga masih ilustratif.</div>
+  </div>
+
+  <!-- KPI -->
+  <section class="kpis" id="kpis"></section>
+
+  <!-- Grafik -->
+  <section class="grid g-3-2">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Sebaran UMKM per Kecamatan</div><div class="card-sub">Jumlah UMKM terdaftar menurut kelas usaha</div></div>
+      </div>
+      <div class="chart-box"><canvas id="chartKec"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Perkembangan UMKM Terdaftar</div><div class="card-sub">Kumulatif per tahun pendaftaran</div></div>
+      </div>
+      <div class="chart-box"><canvas id="chartTren"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Peta mini + AI -->
+  <section class="grid g-3-2">
+    <div class="card" style="display:flex;flex-direction:column">
+      <div class="card-head">
+        <div><div class="card-title">Peta Sebaran UMKM</div><div class="card-sub">Ringkasan spasial · buka modul GIS untuk analisis lengkap</div></div>
+        <a class="btn btn-sm" href="peta.html">Buka Peta GIS →</a>
+      </div>
+      <div class="mini-map" id="miniMap"></div>
+      <div class="legend-row" id="miniLegend" style="margin-top:10px"></div>
+    </div>
+    <div class="grid" style="gap:18px">
+      <div class="card ai-card">
+        <div class="card-head">
+          <div><div class="card-title">Ringkasan Ekonomi Lokal</div><div class="card-sub">Dihasilkan dari data terfilter</div></div>
+          <span class="ai-chip">✦ AI</span>
+        </div>
+        <div class="ai-text" id="aiSummary"></div>
+        <div class="ai-foot">Simulasi: teks disusun dari templat. Pada versi produksi, ringkasan dihasilkan AI dari database dan tetap perlu diverifikasi.</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Peringatan Kelengkapan Data</div><div class="card-sub">Data yang perlu dilengkapi atau diverifikasi</div></div></div>
+        <ul class="list" id="warnings"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LQ + ORAF -->
+  <section class="grid g-3-2">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Produk Basis (Location Quotient)</div><div class="card-sub" id="lqSub"></div></div>
+        <span class="badge b-gray">LQ = (e<sub>ij</sub>/e<sub>j</sub>) / (E<sub>i</sub>/E)</span>
+      </div>
+      <div class="table-wrap"><table id="tblLQ"></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Kesiapan Produk (ORAF)</div><div class="card-sub">Perbandingan skor 6 dimensi (skala 1–5)</div></div>
+      </div>
+      <div class="filters" style="margin-bottom:8px">
+        <select class="select" id="orafA" aria-label="Produk pertama"></select>
+        <select class="select" id="orafB" aria-label="Produk pembanding"></select>
+      </div>
+      <div class="chart-box" style="height:400px"><canvas id="chartOraf"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Prioritas + Intervensi -->
+  <section class="grid g-3-2">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Ranking Prioritas OCOP</div><div class="card-sub">Integrasi LQ, ORAF, sebaran &amp; rantai nilai · bobot ilustratif</div></div>
+        <a class="btn btn-sm" href="modul.html?m=prioritas">Detail →</a>
+      </div>
+      <div class="table-wrap"><table id="tblPrio"></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">Kinerja Program Intervensi</div><div class="card-sub">Progres pelaksanaan intervensi</div></div>
+      </div>
+      <div class="table-wrap"><table id="tblInt"></table></div>
+    </div>
+  </section>
+
+  <!-- Perbandingan wilayah -->
+  <section class="card">
+    <div class="card-head">
+      <div><div class="card-title">Perbandingan Antarwilayah</div><div class="card-sub">Profil ringkas setiap kecamatan (mengikuti filter produk &amp; kelas)</div></div>
+    </div>
+    <div class="table-wrap"><table id="tblWil"></table></div>
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

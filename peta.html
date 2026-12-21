@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIS Spatial Mapping · OCOP-SPACE</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="gis" class="gis">
+<div id="app">
+  <div class="gis-layout">
+
+    <!-- Panel kiri: filter, layer, alat analisis -->
+    <aside class="panel panel-left">
+      <div>
+        <span class="eyebrow">Modul 04 · Spatial Intelligence</span>
+        <h1 class="page-title" style="font-size:19px">GIS Mapping Kota Banjar</h1>
+        <p class="page-sub" style="font-size:12.5px">Peta interaktif dengan layer spasial yang bisa diaktifkan dan dinonaktifkan.</p>
+      </div>
+
+      <section>
+        <h3>Filter data</h3>
+        <div class="field"><label for="gKec">Kecamatan</label><select class="select" id="gKec"></select></div>
+        <div class="field"><label for="gProd">Produk</label><select class="select" id="gProd"></select></div>
+        <div class="field"><label for="gKelas">Kelas UMKM</label><select class="select" id="gKelas"></select></div>
+      </section>
+
+      <section>
+        <h3>Layer peta</h3>
+        <div id="layerList"></div>
+      </section>
+
+      <section>
+        <h3>Alat analisis</h3>
+        <div class="tools" id="tools">
+          <button class="tool" data-tool="buffer" type="button"><b>Buffer Analysis</b><span>Kedekatan UMKM ke pasar &amp; pusat distribusi</span></button>
+          <button class="tool" data-tool="query" type="button"><b>Spatial Query</b><span>Klik peta untuk mencari UMKM di sekitar titik</span></button>
+          <button class="tool" data-tool="cluster" type="button"><b>Cluster Profile</b><span>Klik klaster untuk melihat profilnya</span></button>
+          <button class="tool" data-tool="overlay" type="button"><b>Overlay</b><span>Konsentrasi + fasilitas + wilayah prioritas</span></button>
+        </div>
+        <div class="range-row">
+          <span class="muted" style="font-size:12px">Radius</span>
+          <input type="range" id="radius" min="200" max="2000" step="100" value="800" aria-label="Radius analisis">
+          <b class="num" id="radiusVal" style="font-size:12px;width:52px;text-align:right">800 m</b>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Peta -->
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-hint" id="mapHint"></div>
+      <div class="map-legend" id="mapLegend"></div>
+    </div>
+
+    <!-- Panel kanan: ringkasan, hasil analisis, insight -->
+    <aside class="panel panel-right">
+      <section>
+        <h3>Ringkasan tampilan</h3>
+        <div class="stat-row" id="stats"></div>
+      </section>
+
+      <section id="resultSec" hidden>
+        <h3>Hasil analisis</h3>
+        <div class="result-box" id="result"></div>
+      </section>
+
+      <section>
+        <h3>Komposisi produk</h3>
+        <div class="chart-box sm" style="height:170px"><canvas id="donut"></canvas></div>
+        <div class="mini-list" id="donutLegend" style="max-height:none"></div>
+      </section>
+
+      <section>
+        <h3>Insight spasial</h3>
+        <div style="display:flex;flex-direction:column;gap:8px" id="insights"></div>
+      </section>
+
+      <div class="method-note">
+        <b>Catatan metodologis.</b> Kedekatan spasial tidak otomatis membuktikan adanya klaster ekonomi. Hasil GIS perlu dikombinasikan dengan data hubungan produksi, pemasok, tenaga kerja, dan pasar.
+        <br><br><b>Data contoh:</b> batas wilayah, lokasi fasilitas, dan titik UMKM bersifat ilustratif.
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/app.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
