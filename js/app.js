@@ -1,8 +1,3 @@
-/* =========================================================
-   Kerangka aplikasi: sidebar, topbar, toast.
-   Setiap halaman cukup memiliki:
-     <body data-page="..."><div id="app"><!-- konten --></div></body>
-   ========================================================= */
 (function (O) {
   const I = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -30,7 +25,6 @@
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[name] || ''}</svg>`;
 
-  // Struktur menu mengikuti dokumen "Gambaran Umum Aplikasi OCOP" (bagian 5)
   const MENU = [
     { grup: 'Data Management', items: [
       { no: '01', id: 'dashboard', nama: 'Dashboard', icon: 'grid', href: 'index.html' },

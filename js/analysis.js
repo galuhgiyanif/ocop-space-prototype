@@ -1,8 +1,3 @@
-/* =========================================================
-   Fungsi analisis di sisi klien (untuk prototipe).
-   Pada versi produksi, perhitungan ini sebaiknya dipindah
-   ke backend / layanan GIS.
-   ========================================================= */
 (function (O) {
   const D = O.data;
   const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
@@ -24,10 +19,6 @@
       (!f.kelas || u.kelas === f.kelas));
   }
 
-  /* ---------- Location Quotient ----------
-     LQ_ij = (e_ij / e_j) / (E_i / E)
-     e_ij: UMKM produk i di kecamatan j, e_j: total UMKM kecamatan j
-     E_i : UMKM produk i di Kota Banjar, E  : total UMKM Kota Banjar   */
   function lq(list) {
     const E = list.length;
     const Ei = {}, ej = {}, eij = {};
@@ -48,7 +39,6 @@
     return { lq: out, Ei, ej, eij, E };
   }
 
-  /* ---------- Jarak & proyeksi sederhana ---------- */
   const R = 6371000;
   function distM(a, b) {
     const toR = Math.PI / 180;
@@ -61,7 +51,6 @@
   const toXY = (p) => ({ x: p.lng * mPerLng, y: p.lat * mPerLat });
   const toLL = (x, y) => [y / mPerLat, x / mPerLng];
 
-  /* ---------- DBSCAN (klaster kedekatan spasial) ---------- */
   function dbscan(points, epsM = 450, minPts = 6) {
     const labels = new Array(points.length).fill(undefined);
     const neighbors = (i) => {
@@ -133,13 +122,11 @@
     return lo.slice(0, -1).concat(up.slice(0, -1)).map(([ln, la]) => [la, ln]);
   }
 
-  /* ---------- Hexbin (konsentrasi UMKM) ---------- */
   function hexbin(points, sizeM = 450) {
     const bins = {};
     const sq3 = Math.sqrt(3);
     points.forEach((u) => {
       const { x, y } = toXY(u);
-      // pointy-top axial coordinates
       let q = (sq3 / 3 * x - 1 / 3 * y) / sizeM;
       let r = (2 / 3 * y) / sizeM;
       let s = -q - r;
@@ -161,19 +148,15 @@
     });
   }
 
-  // Skala warna hijau → merah
   const RAMP = ['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#d73027'];
   function rampColor(t) { return RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor(t * RAMP.length)))]; }
 
-  /* ---------- ORAF & prioritas ---------- */
   const orafAvg = (pid) => {
     const s = D.ORAF[pid];
     return s ? s.reduce((a, b) => a + b, 0) / s.length : null;
   };
   const kesiapanLabel = (v) => v == null ? 'Belum dinilai' : v >= 3.8 ? 'Siap' : v >= 3.2 ? 'Cukup siap' : v >= 2.6 ? 'Kurang siap' : 'Belum siap';
 
-  /* Skor prioritas ILUSTRATIF. Rumus & bobot ISODF + IRM belum ditetapkan,
-     sehingga bobot di bawah ini hanya placeholder yang nanti bisa dikonfigurasi. */
   const BOBOT = { lq: 0.5, sebaran: 0.3, rantaiNilai: 0.2, potensi: 0.55, kesiapan: 0.45 };
 
   function priorities(list) {

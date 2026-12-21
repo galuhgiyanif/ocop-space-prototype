@@ -1,7 +1,3 @@
-/* =========================================================
-   Halaman placeholder untuk modul yang belum dibangun.
-   Isi fitur diringkas dari dokumen rancangan.
-   ========================================================= */
 (function (O) {
   const INFO = {
     umkm: ['Identitas, karakteristik usaha, dan lokasi UMKM.', ['NIB / identitas usaha', 'Nama usaha & pemilik', 'Alamat, kontak, desa & kecamatan', 'Koordinat lokasi', 'Tahun mulai & status aktif', 'Kelas usaha & tenaga kerja', 'Omzet & kapasitas produksi', 'Legalitas, sertifikasi & perizinan', 'Akses pembiayaan', 'Pemanfaatan teknologi digital']],

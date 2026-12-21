@@ -1,12 +1,8 @@
-/* =========================================================
-   GIS Mapping & Spatial Intelligence (Modul 04)
-   ========================================================= */
 (function (O) {
   const D = O.data, A = O.an, f = A.fmt, toast = O.ui.toast;
   const $ = (id) => document.getElementById(id);
   const state = { kecamatan: '', produk: '', kelas: '', tool: null, radius: 800 };
 
-  // ---------- Filter ----------
   const opt = (v, t) => `<option value="${v}">${t}</option>`;
   $('gKec').innerHTML = opt('', 'Semua kecamatan') + D.KECAMATAN.map((k) => opt(k.id, k.nama)).join('');
   $('gProd').innerHTML = opt('', 'Semua produk') + D.PRODUK.map((p) => opt(p.id, p.nama)).join('');
@@ -14,7 +10,6 @@
   [['gKec', 'kecamatan'], ['gProd', 'produk'], ['gKelas', 'kelas']].forEach(([id, key]) =>
     $(id).addEventListener('change', (e) => { state[key] = e.target.value; refresh(true); }));
 
-  // ---------- Map ----------
   const map = L.map('map', { zoomControl: true, preferCanvas: true, maxZoom: 18, zoomSnap: 0.25 });
   const CITY = L.latLngBounds(D.KECAMATAN.flatMap((k) => k.poly));
   map.fitBounds(CITY, { padding: [20, 20] });
@@ -27,7 +22,6 @@
   L.control.layers(base, null, { position: 'topright' }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-  // ---------- Layer definitions ----------
   const LAYERS = [
     { id: 'kec', nama: 'Batas administrasi kecamatan', on: true, sw: '#0b7a55' },
     { id: 'desa', nama: 'Desa/kelurahan (label)', on: false, sw: '#13231d' },
@@ -61,7 +55,6 @@
   const isOn = (id) => document.querySelector(`[data-layer="${id}"]`).checked;
   LAYERS.forEach((l) => { if (l.on) G[l.id].addTo(map); });
 
-  // ---------- Static layers ----------
   D.KECAMATAN.forEach((k) => {
     L.polygon(k.poly, { color: k.warna, weight: 2.5, fillColor: k.warna, fillOpacity: 0.06, dashArray: '6 5' })
       .bindTooltip(k.nama, { sticky: true }).addTo(G.kec);
@@ -88,7 +81,6 @@
       .bindTooltip(j.nama, { sticky: true }).addTo(G.jalan);
   });
 
-  // ---------- Donut ----------
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   const donut = new Chart($('donut'), {
     type: 'doughnut',
@@ -96,14 +88,12 @@
     options: { maintainAspectRatio: false, cutout: '64%', plugins: { legend: { display: false } } },
   });
 
-  // ---------- Dynamic layers ----------
   let current = [], clusters = [], bins = [];
 
   function refresh(fit) {
     current = A.filter(D.UMKM, state);
     const scopeAll = A.filter(D.UMKM, { kelas: state.kelas });
 
-    // Titik UMKM
     G.titik.clearLayers();
     current.forEach((u) => {
       const p = A.PROD[u.produk];
@@ -111,13 +101,11 @@
         .bindPopup(popupUMKM(u)).addTo(G.titik);
     });
 
-    // Heatmap
     G.heat.clearLayers();
     if (L.heatLayer) {
       L.heatLayer(current.map((u) => [u.lat, u.lng, 0.7]), { radius: 26, blur: 22, maxZoom: 15, gradient: { 0.3: '#3b82f6', 0.55: '#22c55e', 0.75: '#facc15', 1: '#ef4444' } }).addTo(G.heat);
     }
 
-    // Hexbin
     G.hex.clearLayers();
     bins = A.hexbin(current, 550);
     const max = Math.max(1, ...bins.map((b) => b.count));
@@ -131,7 +119,6 @@
       }
     });
 
-    // Klaster
     G.klaster.clearLayers();
     clusters = A.dbscan(current, 450, 6);
     clusters.forEach((c) => {
@@ -146,7 +133,6 @@
       }).on('click', () => showCluster(c)).addTo(G.klaster);
     });
 
-    // Wilayah prioritas (kecamatan basis untuk produk kategori A/B)
     G.prioritas.clearLayers();
     const prio = A.priorities(scopeAll).filter((p) => p.kategori === 'A' || p.kategori === 'B');
     D.KECAMATAN.forEach((k) => {
@@ -159,7 +145,6 @@
         .addTo(G.prioritas);
     });
 
-    // Hitungan layer
     $('cnt-titik').textContent = current.length;
     $('cnt-hex').textContent = bins.length + ' sel';
     $('cnt-klaster').textContent = clusters.length;
@@ -256,7 +241,6 @@
     $('mapLegend').style.display = parts.length ? '' : 'none';
   }
 
-  // ---------- Tools ----------
   $('radius').addEventListener('input', (e) => {
     state.radius = +e.target.value;
     $('radiusVal').textContent = state.radius >= 1000 ? f.dec(state.radius / 1000, 1) + ' km' : state.radius + ' m';

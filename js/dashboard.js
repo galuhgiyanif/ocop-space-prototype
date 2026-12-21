@@ -1,6 +1,3 @@
-/* =========================================================
-   Dashboard Utama (Modul 01)
-   ========================================================= */
 (function (O) {
   const D = O.data, A = O.an, f = A.fmt, icon = O.ui.icon;
   const $ = (id) => document.getElementById(id);
@@ -9,7 +6,6 @@
   document.getElementById('lastUpdate').textContent =
     new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  // ---------- Filter ----------
   const opt = (v, t) => `<option value="${v}">${t}</option>`;
   $('fKec').innerHTML = opt('', 'Semua kecamatan') + D.KECAMATAN.map((k) => opt(k.id, k.nama)).join('');
   $('fProd').innerHTML = opt('', 'Semua produk') + D.PRODUK.map((p) => opt(p.id, p.nama)).join('');
@@ -39,7 +35,6 @@
     update();
   });
 
-  // ---------- Charts setup ----------
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   Chart.defaults.color = '#62746c';
   Chart.defaults.plugins.legend.labels.boxWidth = 10;
@@ -67,7 +62,6 @@
     },
   });
 
-  // ORAF radar
   const assessed = D.PRODUK.filter((p) => D.ORAF[p.id]);
   $('orafA').innerHTML = assessed.map((p) => opt(p.id, p.nama)).join('');
   $('orafB').innerHTML = opt('', '— Tanpa pembanding —') + assessed.map((p) => opt(p.id, p.nama)).join('');
@@ -96,7 +90,6 @@
   $('orafB').addEventListener('change', updateOraf);
   updateOraf();
 
-  // ---------- Mini map ----------
   const CITY = L.latLngBounds(D.KECAMATAN.flatMap((k) => k.poly));
   const map = L.map('miniMap', { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25 });
   map.fitBounds(CITY, { padding: [10, 10] });
@@ -106,11 +99,10 @@
   $('miniLegend').innerHTML = D.KECAMATAN.map((k) => `<span><i class="sw" style="background:${k.warna}"></i>${k.nama}</span>`).join('')
     + '<span class="muted">· batas wilayah ilustratif</span>';
 
-  // ---------- Update all ----------
   function update() {
     const data = A.filter(D.UMKM, state);
-    const dataKelas = A.filter(D.UMKM, { kelas: state.kelas });            // basis LQ & prioritas
-    const dataNoWil = A.filter(D.UMKM, { produk: state.produk, kelas: state.kelas }); // perbandingan wilayah
+    const dataKelas = A.filter(D.UMKM, { kelas: state.kelas });
+    const dataNoWil = A.filter(D.UMKM, { produk: state.produk, kelas: state.kelas });
     const L = A.lq(dataKelas);
     const prio = A.priorities(dataKelas);
 

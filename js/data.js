@@ -1,13 +1,6 @@
-/* =========================================================
-   DATA CONTOH (DUMMY) — hanya untuk prototipe tampilan.
-   Koordinat, batas wilayah, nama usaha dan seluruh angka
-   dibangkitkan secara acak (seeded) dan BUKAN data aktual.
-   Nanti diganti dengan data dari API/database.
-   ========================================================= */
 window.OCOP = window.OCOP || {};
 
 (function (O) {
-  // Pembangkit acak deterministik agar tampilan konsisten setiap dibuka
   let seed = 20261221;
   const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
@@ -29,7 +22,6 @@ window.OCOP = window.OCOP || {};
     return inside;
   }
 
-  // ---------- Wilayah (batas ilustratif, bukan batas resmi) ----------
   const KECAMATAN = [
     {
       id: 'purwaharja', nama: 'Purwaharja', warna: '#3b82f6', target: 70,
@@ -68,7 +60,6 @@ window.OCOP = window.OCOP || {};
     },
   ];
 
-  // ---------- Produk lokal ----------
   const PRODUK = [
     { id: 'sale', nama: 'Sale Pisang', kategori: 'Makanan', bahan: 'Pisang', hpp: 18000, harga: 28000, kemasan: 'Standing pouch', warna: '#f59e0b' },
     { id: 'rangginang', nama: 'Rangginang', kategori: 'Makanan', bahan: 'Beras ketan', hpp: 12000, harga: 20000, kemasan: 'Plastik + label', warna: '#a16207' },
@@ -82,7 +73,6 @@ window.OCOP = window.OCOP || {};
     { id: 'kayu', nama: 'Kerajinan Kayu', kategori: 'Kriya', bahan: 'Kayu', hpp: 60000, harga: 110000, kemasan: '-', warna: '#be185d' },
   ];
 
-  // Kecenderungan produk per kecamatan (agar hasil LQ bervariasi)
   const AFINITAS = {
     purwaharja: { rangginang: 6, opak: 5, anyaman: 4 },
     banjar: { batik: 6, kopi: 5, galendo: 3 },
@@ -95,7 +85,6 @@ window.OCOP = window.OCOP || {};
   const DEPAN = ['Asep', 'Dede', 'Euis', 'Iis', 'Yayan', 'Neneng', 'Ujang', 'Rina', 'Tati', 'Ade', 'Cucu', 'Enok', 'Dadang', 'Lilis', 'Heni', 'Agus', 'Siti', 'Yanti', 'Wawan', 'Nining'];
   const BELAKANG = ['Suryana', 'Rahmat', 'Hidayat', 'Kurniasih', 'Saepudin', 'Nurhayati', 'Sumarna', 'Komara', 'Supriatna', 'Maryani'];
 
-  // ---------- UMKM ----------
   const UMKM = [];
   let n = 1;
   for (const kec of KECAMATAN) {
@@ -131,8 +120,8 @@ window.OCOP = window.OCOP || {};
         kategori: produk.kategori,
         kelas,
         tenagaKerja: tk,
-        omzet: +omzet.toFixed(1), // juta rupiah / bulan
-        kapasitas: Math.round((kelas === 'Mikro' ? 50 : kelas === 'Kecil' ? 400 : 2500) * (0.6 + rnd() * 0.8)), // unit / bulan
+        omzet: +omzet.toFixed(1),
+        kapasitas: Math.round((kelas === 'Mikro' ? 50 : kelas === 'Kecil' ? 400 : 2500) * (0.6 + rnd() * 0.8)),
         tahunMulai: Math.min(tahunDaftar, 2000 + Math.floor(rnd() * 26)),
         tahunDaftar,
         aktif: rnd() < 0.93,
@@ -140,13 +129,12 @@ window.OCOP = window.OCOP || {};
         halal: rnd() < 0.3,
         digital: rnd() < 0.48,
         pembiayaan: rnd() < 0.35,
-        kelengkapan: 55 + Math.floor(rnd() * 46), // % kelengkapan data
+        kelengkapan: 55 + Math.floor(rnd() * 46),
       });
       n++;
     }
   }
 
-  // ---------- ORAF (skor 1–5 per dimensi, ilustratif) ----------
   const DIMENSI_ORAF = ['Produk', 'Produksi', 'Pasar', 'Kelembagaan', 'Inovasi', 'Keberlanjutan'];
   const BASE_ORAF = { sale: 3.9, rangginang: 3.4, opak: 2.8, galendo: 3.1, gula: 3.2, keripik: 3.0, kopi: 3.6, batik: 3.8, anyaman: 2.6, kayu: null };
   const ORAF = {};
@@ -155,7 +143,6 @@ window.OCOP = window.OCOP || {};
     ORAF[p.id] = b == null ? null : DIMENSI_ORAF.map(() => +clamp(b + gauss() * 0.45, 1, 5).toFixed(1));
   });
 
-  // ---------- Rantai nilai (skor 0–100, ilustratif) ----------
   const RANTAI_NILAI = {
     sale: { dianalisis: true, skor: 72, bottleneck: 'Kemasan & sertifikasi' },
     rangginang: { dianalisis: true, skor: 58, bottleneck: 'Pasokan ketan & pemasaran' },
@@ -169,7 +156,6 @@ window.OCOP = window.OCOP || {};
     kayu: { dianalisis: false, skor: 38 },
   };
 
-  // ---------- Fasilitas ekonomi (lokasi ilustratif) ----------
   const FASILITAS = [
     { nama: 'Pasar Banjar', jenis: 'pasar', lat: -7.3668, lng: 108.5372 },
     { nama: 'Pasar Langensari', jenis: 'pasar', lat: -7.3762, lng: 108.6178 },
@@ -184,7 +170,6 @@ window.OCOP = window.OCOP || {};
     { nama: 'Layanan KUR / Perbankan', jenis: 'fasilitas', lat: -7.3662, lng: 108.5412 },
   ];
 
-  // Jalan utama (garis ilustratif)
   const JALAN = [
     { nama: 'Jalan arteri (ilustratif)', kelas: 'arteri', coords: [[-7.318, 108.490], [-7.345, 108.520], [-7.366, 108.540], [-7.372, 108.580], [-7.376, 108.620], [-7.380, 108.688]] },
     { nama: 'Jalan kolektor (ilustratif)', kelas: 'kolektor', coords: [[-7.302, 108.548], [-7.330, 108.540], [-7.366, 108.540], [-7.395, 108.548], [-7.432, 108.560]] },
@@ -192,7 +177,6 @@ window.OCOP = window.OCOP || {};
     { nama: 'Jalan lokal (ilustratif)', kelas: 'lokal', coords: [[-7.356, 108.504], [-7.372, 108.514], [-7.404, 108.523], [-7.420, 108.528]] },
   ];
 
-  // ---------- Intervensi program (ilustratif) ----------
   const INTERVENSI = [
     { nama: 'Pelatihan standar mutu & kemasan', produk: 'sale', opd: 'Dinas KUKMP', progres: 78, status: 'Berjalan' },
     { nama: 'Fasilitasi sertifikasi halal', produk: 'rangginang', opd: 'Dinas KUKMP', progres: 55, status: 'Berjalan' },

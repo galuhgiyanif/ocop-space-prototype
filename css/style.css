@@ -30,7 +30,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 
-/* ---------- Layout shell ---------- */
 .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
 
 .sidebar {
@@ -85,7 +84,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
 
 .content { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
 
-/* ---------- Page head + filters ---------- */
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
 .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--primary); background: var(--primary-50); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
 .page-title { font-size: 24px; font-weight: 800; }
@@ -112,7 +110,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
 .notice { display: flex; gap: 10px; align-items: flex-start; background: #fff8eb; border: 1px solid #fde4b4; color: #7a4d06; padding: 10px 14px; border-radius: 12px; font-size: 13px; }
 .notice svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
 
-/* ---------- Cards ---------- */
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; min-width: 0; }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .card-title { font-size: 15px; font-weight: 700; }
@@ -137,7 +134,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
 .chart-box { position: relative; height: 280px; }
 .chart-box.sm { height: 240px; }
 
-/* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -160,7 +156,6 @@ td.r, th.r { text-align: right; }
 .progress { height: 7px; background: #edf2ef; border-radius: 99px; overflow: hidden; min-width: 80px; }
 .progress > span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
 
-/* ---------- AI + list ---------- */
 .ai-card { background: linear-gradient(160deg, #0d3328 0%, #145442 100%); color: #e6f2ed; border: 0; }
 .ai-card .card-title { color: #fff; }
 .ai-card .card-sub { color: #9cc5b6; }
@@ -185,7 +180,6 @@ td.r, th.r { text-align: right; }
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; background: #13231d; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 5000; transition: .25s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%); }
 
-/* ---------- Placeholder module page ---------- */
 .placeholder { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; }
 .feature-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .feature-list li { padding: 11px 13px; background: var(--surface-2); border: 1px dashed #c9d6d0; border-radius: 10px; font-size: 13px; display: flex; gap: 8px; }
@@ -193,9 +187,6 @@ td.r, th.r { text-align: right; }
 .skeleton { background: linear-gradient(90deg, #eef2f0 25%, #f6f8f7 37%, #eef2f0 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 8px; }
 @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
-/* =========================================================
-   GIS page
-   ========================================================= */
 body.gis .content { padding: 0; height: calc(100vh - var(--topbar-h)); }
 .gis-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 330px; height: 100%; }
 .panel { background: var(--surface); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; scrollbar-width: thin; }
@@ -255,7 +246,6 @@ body.gis .content { padding: 0; height: calc(100vh - var(--topbar-h)); }
 .pop h4 { font-size: 14px; margin-bottom: 4px; }
 .pop .kv { min-width: 210px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
   .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gis-layout { grid-template-columns: 270px minmax(0, 1fr) 290px; }
